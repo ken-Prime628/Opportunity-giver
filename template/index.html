@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>AI Opportunity Radar</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+min-height:100vh;
+background:linear-gradient(-45deg,#4f46e5,#9333ea,#06b6d4,#10b981);
+background-size:400% 400%;
+animation:gradient 12s ease infinite;
+color:white;
+padding:40px;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* HEADER */
+
+header{
+text-align:center;
+margin-bottom:40px;
+}
+
+header h1{
+font-size:48px;
+font-weight:700;
+}
+
+header p{
+max-width:700px;
+margin:auto;
+opacity:0.9;
+margin-top:15px;
+line-height:1.6;
+}
+
+/* HERO IMAGE */
+
+.hero-image{
+margin:40px auto;
+max-width:900px;
+}
+
+.hero-image img{
+width:100%;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* SEARCH */
+
+.search-box{
+max-width:700px;
+margin:auto;
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(15px);
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 40px rgba(0,0,0,0.2);
+}
+
+form{
+display:grid;
+grid-template-columns:1fr 1fr 1fr;
+gap:15px;
+}
+
+input{
+padding:14px;
+border:none;
+border-radius:10px;
+outline:none;
+font-size:15px;
+}
+
+button{
+grid-column:span 3;
+padding:14px;
+border:none;
+border-radius:12px;
+background:#fff;
+color:#4f46e5;
+font-weight:700;
+font-size:16px;
+cursor:pointer;
+transition:0.3s;
+}
+
+button:hover{
+transform:scale(1.05);
+}
+
+/* FEATURES */
+
+.features{
+margin-top:70px;
+text-align:center;
+}
+
+.features h2{
+margin-bottom:30px;
+}
+
+.feature-grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+gap:25px;
+}
+
+.feature{
+background:rgba(255,255,255,0.1);
+padding:25px;
+border-radius:18px;
+backdrop-filter:blur(15px);
+}
+
+.feature img{
+width:100%;
+height:160px;
+object-fit:cover;
+border-radius:12px;
+margin-bottom:15px;
+}
+
+/* RESULTS */
+
+.results{
+margin-top:70px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:rgba(255,255,255,0.1);
+backdrop-filter:blur(20px);
+border-radius:20px;
+padding:20px;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+transition:0.4s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+.card img{
+width:100%;
+height:170px;
+object-fit:cover;
+border-radius:15px;
+margin-bottom:15px;
+}
+
+.tag{
+display:inline-block;
+padding:6px 12px;
+border-radius:20px;
+font-size:12px;
+margin-bottom:10px;
+}
+
+.hackathon{background:#6366f1;}
+.internship{background:#10b981;}
+.scholarship{background:#f59e0b;}
+
+.apply{
+display:inline-block;
+padding:10px 15px;
+background:white;
+color:#4f46e5;
+border-radius:10px;
+text-decoration:none;
+font-weight:600;
+}
+
+/* ABOUT */
+
+.about{
+margin-top:80px;
+text-align:center;
+max-width:900px;
+margin-left:auto;
+margin-right:auto;
+line-height:1.7;
+}
+
+/* FOOTER */
+
+footer{
+text-align:center;
+margin-top:80px;
+opacity:0.8;
+}
+
+@media(max-width:700px){
+
+form{
+grid-template-columns:1fr;
+}
+
+button{
+grid-column:span 1;
+}
+
+header h1{
+font-size:36px;
+}
+
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+
+<h1>🚀 AI Opportunity Radar</h1>
+
+<p>
+AI Opportunity Radar is a smart platform designed to help young people discover
+hackathons, internships, scholarships and competitions across the world.
+Instead of searching hundreds of websites manually, our AI scans opportunities
+and recommends the ones that match your interests and goals.
+</p>
+
+</header>
+
+<div class="hero-image">
+
+<img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f">
+
+</div>
+
+<div class="search-box">
+
+<form method="POST">
+
+{% csrf_token %}
+
+<input type="number" name="age" placeholder="Your Age">
+
+<input type="text" name="interest" placeholder="Interest (AI, coding, design)">
+
+<input type="text" name="type" placeholder="Type (Hackathon, Internship)">
+
+<button type="submit">🔎 Find Opportunities</button>
+
+</form>
+
+</div>
+
+<section class="features">
+
+<h2>🌟 Why Use AI Opportunity Radar?</h2>
+
+<div class="feature-grid">
+
+<div class="feature">
+
+<img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f">
+
+<h3>Discover Hackathons</h3>
+
+<p>
+Find global hackathons where you can build innovative projects,
+collaborate with developers, and win prizes.
+</p>
+
+</div>
+
+<div class="feature">
+
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+
+<h3>Find Internships</h3>
+
+<p>
+Explore internship opportunities that match your interests
+and help you gain real-world experience.
+</p>
+
+</div>
+
+<div class="feature">
+
+<img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1">
+
+<h3>Scholarships & Grants</h3>
+
+<p>
+Discover scholarships and educational grants that support
+your academic journey and career growth.
+</p>
+
+</div>
+
+</div>
+
+</section>
+
+{% if opportunities %}
+
+<div class="results">
+
+<h2 style="text-align:center;margin-bottom:30px;">✨ Recommended Opportunities</h2>
+
+<div class="grid">
+
+{% for opp in opportunities %}
+
+<div class="card">
+
+{% if opp.type == "Hackathon" %}
+
+<img src="https://images.unsplash.com/photo-1518779578993-ec3579fee39f">
+<span class="tag hackathon">Hackathon</span>
+
+{% elif opp.type == "Internship" %}
+
+<img src="https://images.unsplash.com/photo-1521737604893-d14cc237f11d">
+<span class="tag internship">Internship</span>
+
+{% elif opp.type == "Scholarship" %}
+
+<img src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1">
+<span class="tag scholarship">Scholarship</span>
+
+{% else %}
+
+<img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085">
+<span class="tag">Opportunity</span>
+
+{% endif %}
+
+<h3>{{ opp.title }}</h3>
+
+<p>{{ opp.location }}</p>
+
+<a href="{{ opp.link }}" target="_blank" class="apply">
+Apply Now →
+</a>
+
+</div>
+
+{% endfor %}
+
+</div>
+
+</div>
+
+{% endif %}
+
+<section class="about">
+
+<h2>🤖 How the AI Works</h2>
+
+<p>
+Our system uses web scraping and AI recommendation algorithms
+to scan the internet for opportunities such as hackathons,
+internships, scholarships and competitions.
+It then filters the opportunities based on your interests
+and suggests the most relevant ones.
+</p>
+
+<p>
+This helps students and young professionals avoid missing
+important opportunities and makes discovering global programs
+much easier.
+</p>
+
+</section>
+
+<footer>
+
+<p>AI Opportunity Radar • Built for Hackathons 💡</p>
+
+</footer>
+
+</body>
+</html>
